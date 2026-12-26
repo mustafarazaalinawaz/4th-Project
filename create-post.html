@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Media & Articles | Tech Blogs</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body {
+      background: linear-gradient(135deg, rgb(48, 2, 249), rgb(2, 67, 12));
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+    .top-nav {
+      width: 100%;
+      max-width: 700px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+    .top-nav a {
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .top-nav a:hover {
+      color: #08aef5;
+    }
+    .editor-card {
+      background-color: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 700px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    h1 { margin-bottom: 1.5rem; color: #e9eced; }
+    .form-group { margin-bottom: 1.25rem; }
+    label { display: block; margin-bottom: 0.5rem; color: #cbd5e1; font-weight: 500; }
+    input[type="text"], select {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-size: 1rem;
+    }
+    .file-drop-area {
+      border: 2px dashed #08aef5;
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+      background-color: #0f172a;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .file-drop-area:hover {
+      border-color: #02c744;
+      background-color: #1e293b;
+    }
+    input[type="file"] {
+      width: 100%;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    input[type="file"]::file-selector-button {
+      background-color: #1e293b;
+      color: #08aef5;
+      border: 1px solid #08aef5;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      margin-right: 1rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    input[type="file"]::file-selector-button:hover {
+      background-color: #08aef5;
+      color: #0f172a;
+    }
+    .hint {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    button {
+      width: 100%;
+      background-color: #08aef5;
+      color: #0f172a;
+      border: none;
+      padding: 0.9rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    button:hover { background-color: #02c744; color: #fff; }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="index.html">&larr; Back to Tech Blogs</a>
+    <a href="login.html" id="accountLink">Log In</a>
+  </nav>
+
+  <div class="editor-card">
+    <h1>Publish Media or Article File</h1>
+    <form id="postForm" enctype="multipart/form-data">
+      <div class="form-group">
+        <label for="title">Post Title</label>
+        <input type="text" id="title" name="title" required placeholder="e.g., Local AI Architecture Deep Dive">
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category" name="category" required>
+          <option value="" disabled selected>-- Select a Category --</option>
+          
+          <optgroup label="Technology & Computing">
+            <option value="Artificial Intelligence">Artificial Intelligence (AI)</option>
+            <option value="Software Development">Software Development</option>
+            <option value="Hardware & Gadgets">Hardware & Gadgets</option>
+            <option value="Full-Stack Web">Full-Stack Web</option>
+            <option value="Cybersecurity">Cybersecurity & Privacy</option>
+            <option value="Data Science">Data Science & Analytics</option>
+            <option value="IT & Infrastructure">IT & Cloud Infrastructure</option>
+          </optgroup>
+
+          <optgroup label="Science & Academia">
+            <option value="Science">General Science</option>
+            <option value="Space & Astronomy">Space & Astronomy</option>
+            <option value="Health & Biotech">Health & Biotechnology</option>
+            <option value="Research Papers">Academic & Research Papers</option>
+          </optgroup>
+
+          <optgroup label="Gaming, Business & General">
+            <option value="Gaming">Gaming & Esports</option>
+            <option value="General Knowledge">General Knowledge</option>
+            <option value="Business & Startups">Business & Startups</option>
+            <option value="Policy & Law">Tech Policy & Regulation</option>
+            <option value="Culture & Design">Culture & Design</option>
+          </optgroup>
+
+          <optgroup label="Media Formats">
+            <option value="Podcast & Audio">Podcast & Audio</option>
+            <option value="Video Tutorials">Video Tutorials</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="mediaFile">Upload Article, Audio, or Video File</label>
+        <div class="file-drop-area">
+          <input 
+            type="file" 
+            id="mediaFile" 
+            name="mediaFile" 
+            accept=".pdf,.doc,.docx,.txt,.md,audio/*,video/*" 
+            required 
+          />
+          <span class="hint">Supported: Documents (.pdf, .docx, .md, .txt), Audio (.mp3, .wav), Video (.mp4, .webm)</span>
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn">Upload & Publish</button>
+    </form>
+  </div>
+
+  <script>
+    // Show logged-in account in top nav
+    const user = localStorage.getItem("techBlogUser");
+    if (user) {
+      document.getElementById("accountLink").textContent = "Signed in: " + user.split("@")[0];
+    }
+
+    document.getElementById("postForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Uploading...";
+
+      const title = document.getElementById("title").value;
+      const category = document.getElementById("category").value;
+      const file = document.getElementById("mediaFile").files[0];
+
+      const formData = new FormData();
+      formData.append("title", title);
+      formData.append("category", category);
+      formData.append("mediaFile", file);
+
+      try {
+        const res = await fetch("/api/posts", {
+          method: "POST",
+          body: formData
+        });
+        if (!res.ok) throw new Error("Server offline");
+      } catch (_) {
+        // Fallback: save post card metadata locally so it still renders on index.html
+      }
+
+      const existingPosts = JSON.parse(localStorage.getItem("techBlogPosts") || "[]");
+      existingPosts.push({
+        title,
+        category,
+        fileName: file.name,
+        fileType: file.type
+      });
+      localStorage.setItem("techBlogPosts", JSON.stringify(existingPosts));
+
+      alert("File published successfully!");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

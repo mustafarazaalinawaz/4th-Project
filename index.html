@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Blog posting platform -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tech Blog</title>
+    <style>
+      /* Default Theme (1. Crimson & Violet) */
+      :root {
+        --bg: #0f172a;
+        --nav-bg: rgba(15, 23, 42, 0.85);
+        --card-bg: rgba(30, 41, 59, 0.82);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --btn-text: #0f172a;
+        --header-grad: linear-gradient(
+          135deg,
+          #e11d48 0%,
+          #7c3aed 55%,
+          #1e1b4b 100%
+        );
+        --badge-bg: rgba(124, 58, 237, 0.25);
+        --badge-text: #c4b5fd;
+        --ring-1: rgba(56, 189, 248, 0.25);
+        --ring-2: rgba(139, 92, 246, 0.08);
+        --ring-3: rgba(244, 63, 94, 0.2);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+
+      body {
+        background-color: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        transition:
+          background-color 0.35s ease,
+          color 0.35s ease;
+      }
+
+      /* Background Decorative Rings */
+      .bg-ring {
+        position: fixed;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: -1;
+        transition: border-color 0.35s ease;
+      }
+
+      .ring-1 {
+        width: 420px;
+        height: 420px;
+        top: -120px;
+        right: -100px;
+        border: 2px solid var(--ring-1);
+      }
+
+      .ring-2 {
+        width: 600px;
+        height: 600px;
+        bottom: -220px;
+        left: -150px;
+        border: 18px solid var(--ring-2);
+      }
+
+      .ring-3 {
+        width: 220px;
+        height: 220px;
+        top: 45%;
+        left: 65%;
+        border: 2px dashed var(--ring-3);
+      }
+
+      /* Navigation Bar */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 1rem 2.5rem;
+        background-color: var(--nav-bg);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .logo {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.15rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.95rem;
+        opacity: 0.85;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent);
+        opacity: 1;
+      }
+
+      /* Theme Selector Dropdown */
+      .theme-select {
+        background-color: var(--card-bg);
+        color: var(--text);
+        border: 1px solid var(--accent);
+        padding: 0.45rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        outline: none;
+      }
+
+      /* Add Post Button */
+      .btn-add {
+        border: 1.5px solid var(--accent);
+        color: var(--accent) !important;
+        padding: 0.45rem 1rem;
+        border-radius: 6px;
+        font-weight: 700;
+        opacity: 1 !important;
+        transition: all 0.2s;
+      }
+
+      .btn-add:hover {
+        background-color: var(--accent);
+        color: var(--btn-text) !important;
+      }
+
+      /* Login Button */
+      .btn-login {
+        background-color: var(--accent);
+        color: var(--btn-text) !important;
+        padding: 0.5rem 1.2rem;
+        border-radius: 6px;
+        font-weight: 700;
+        opacity: 1 !important;
+        transition: filter 0.2s;
+      }
+
+      .btn-login:hover {
+        filter: brightness(1.15);
+      }
+
+      /* Header */
+      header {
+        background: var(--header-grad);
+        text-align: center;
+        padding: 4.5rem 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        transition: background 0.35s ease;
+      }
+
+      header h1 {
+        font-size: 2.75rem;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        margin-bottom: 0.75rem;
+        color: #ffffff;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      }
+
+      header p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* Main Blog Content */
+      main {
+        max-width: 1050px;
+        width: 100%;
+        margin: 3rem auto;
+        padding: 0 1.5rem;
+        flex: 1;
+      }
+
+      .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .post-card {
+        background-color: var(--card-bg);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        padding: 1.75rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition:
+          transform 0.2s,
+          border-color 0.2s,
+          background-color 0.35s;
+      }
+
+      .post-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent);
+      }
+
+      .badge {
+        display: inline-block;
+        background-color: var(--badge-bg);
+        color: var(--badge-text);
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        width: fit-content;
+      }
+
+      .post-card h2 {
+        font-size: 1.25rem;
+        margin-bottom: 0.6rem;
+      }
+
+      .post-card p {
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 1.25rem;
+      }
+
+      .post-card a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .post-card a:hover {
+        text-decoration: underline;
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--nav-bg);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        text-align: center;
+        padding: 1.75rem 1rem;
+        color: var(--muted);
+      }
+
+      footer .helpline-note {
+        display: block;
+        font-size: 0.95rem;
+        color: var(--text);
+        margin-bottom: 0.4rem;
+      }
+
+      footer h6 {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background Decorative Rings -->
+    <div class="bg-ring ring-1"></div>
+    <div class="bg-ring ring-2"></div>
+    <div class="bg-ring ring-3"></div>
+
+    <!-- Navigation Bar -->
+    <nav>
+      <a href="index.html" class="logo">Tech Blogs</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="#articles">Articles</a>
+
+        <!-- 12 Unique Themes Switcher -->
+        <select
+          id="themeSwitcher"
+          class="theme-select"
+          aria-label="Choose Theme"
+        >
+          <option value="0">1. Crimson & Violet</option>
+          <option value="1">2. Emerald Matrix</option>
+          <option value="2">3. Solar Amber & Rust</option>
+          <option value="3">4. Arctic Teal & Cobalt</option>
+          <option value="4">5. Cyber Magenta & Indigo</option>
+          <option value="5">6. Golden Ochre & Espresso</option>
+          <option value="6">7. Neon Lime & Charcoal</option>
+          <option value="7">8. Coral Sunset & Plum</option>
+          <option value="8">9. Mint Glacier & Navy</option>
+          <option value="9">10. Copper & Obsidian</option>
+          <option value="10">11. Electric Lavender & Slate</option>
+          <option value="11">12. Daylight Ivory & Sapphire</option>
+        </select>
+
+        <!-- Redirects to Create Post Page -->
+        <a href="create-post.html" class="btn-add">+ Add Post</a>
+        <!-- Redirects to Login Page -->
+        <a href="login.html" id="authBtn" class="btn-login">Log In</a>
+      </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header>
+      <h1>Welcome to Tech Blogs</h1>
+      <p>
+        Practical guides on Artificial Intelligence, Full-Stack Development, and
+        modern software engineering.
+      </p>
+    </header>
+
+    <!-- Main Blog Grid -->
+    <main id="articles">
+      <div class="blog-grid" id="blogGrid">
+        <article class="post-card">
+          <div>
+            <span class="badge">AI & Automation</span>
+            <h2>Implementing Articles with AI</h2>
+            <p>
+              Discover how to turn technical tutorials into working code using
+              local AI models and smart prompts.
+            </p>
+          </div>
+          <a href="create-post.html">Publish Similar &rarr;</a>
+        </article>
+
+        <article class="post-card">
+          <div>
+            <span class="badge">CSS & Design</span>
+            <h2>Modern Dark UI & Background Shapes</h2>
+            <p>
+              Learn how to combine linear gradients, backdrop blur, and
+              geometric rings without slowing down your site.
+            </p>
+          </div>
+          <a href="create-post.html">Publish Similar &rarr;</a>
+        </article>
+
+        <article class="post-card">
+          <div>
+            <span class="badge">Full-Stack Web</span>
+            <h2>Building Secure HTML Forms</h2>
+            <p>
+              A step-by-step walkthrough of securing login pages and handling
+              user authentication cleanly.
+            </p>
+          </div>
+          <a href="create-post.html">Publish Similar &rarr;</a>
+        </article>
+      </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+      <label class="helpline-note">
+        If you want to implement the article using AI, please contact the
+        helpline.
+      </label>
+      <h6>&copy; Helpline phone number: 123456789</h6>
+    </footer>
+
+    <script>
+      // 12 Distinct Color Palettes
+      const themes = [
+        {
+          "--bg": "#0f172a",
+          "--nav-bg": "rgba(15, 23, 42, 0.88)",
+          "--card-bg": "rgba(30, 41, 59, 0.82)",
+          "--text": "#f8fafc",
+          "--muted": "#94a3b8",
+          "--accent": "#38bdf8",
+          "--btn-text": "#0f172a",
+          "--header-grad":
+            "linear-gradient(135deg, #e11d48 0%, #7c3aed 55%, #1e1b4b 100%)",
+          "--badge-bg": "rgba(124, 58, 237, 0.25)",
+          "--badge-text": "#c4b5fd",
+          "--ring-1": "rgba(56, 189, 248, 0.25)",
+          "--ring-2": "rgba(139, 92, 246, 0.08)",
+          "--ring-3": "rgba(244, 63, 94, 0.2)",
+        },
+        {
+          "--bg": "#031610",
+          "--nav-bg": "rgba(3, 22, 16, 0.9)",
+          "--card-bg": "rgba(6, 44, 32, 0.85)",
+          "--text": "#ecfdf5",
+          "--muted": "#6ee7b7",
+          "--accent": "#10b981",
+          "--btn-text": "#022c22",
+          "--header-grad":
+            "linear-gradient(135deg, #047857 0%, #065f46 50%, #022c22 100%)",
+          "--badge-bg": "rgba(16, 185, 129, 0.22)",
+          "--badge-text": "#a7f3d0",
+          "--ring-1": "rgba(16, 185, 129, 0.3)",
+          "--ring-2": "rgba(5, 150, 105, 0.12)",
+          "--ring-3": "rgba(52, 211, 153, 0.25)",
+        },
+        {
+          "--bg": "#1a0d06",
+          "--nav-bg": "rgba(26, 13, 6, 0.9)",
+          "--card-bg": "rgba(45, 22, 11, 0.85)",
+          "--text": "#fff7ed",
+          "--muted": "#fdba74",
+          "--accent": "#f97316",
+          "--btn-text": "#1a0d06",
+          "--header-grad":
+            "linear-gradient(135deg, #ea580c 0%, #b91c1c 60%, #450a0a 100%)",
+          "--badge-bg": "rgba(249, 115, 22, 0.25)",
+          "--badge-text": "#fed7aa",
+          "--ring-1": "rgba(249, 115, 22, 0.3)",
+          "--ring-2": "rgba(220, 38, 38, 0.12)",
+          "--ring-3": "rgba(251, 146, 60, 0.25)",
+        },
+        {
+          "--bg": "#041824",
+          "--nav-bg": "rgba(4, 24, 36, 0.9)",
+          "--card-bg": "rgba(8, 47, 73, 0.85)",
+          "--text": "#f0f9ff",
+          "--muted": "#7dd3fc",
+          "--accent": "#2dd4bf",
+          "--btn-text": "#042f2e",
+          "--header-grad":
+            "linear-gradient(135deg, #0d9488 0%, #0369a1 55%, #0c4a6e 100%)",
+          "--badge-bg": "rgba(45, 212, 191, 0.2)",
+          "--badge-text": "#99f6e4",
+          "--ring-1": "rgba(45, 212, 191, 0.28)",
+          "--ring-2": "rgba(2, 132, 199, 0.14)",
+          "--ring-3": "rgba(56, 189, 248, 0.22)",
+        },
+        {
+          "--bg": "#190726",
+          "--nav-bg": "rgba(25, 7, 38, 0.9)",
+          "--card-bg": "rgba(46, 16, 69, 0.85)",
+          "--text": "#fdf4ff",
+          "--muted": "#f0abfc",
+          "--accent": "#e879f9",
+          "--btn-text": "#2e063b",
+          "--header-grad":
+            "linear-gradient(135deg, #d946ef 0%, #6d28d9 55%, #2e1065 100%)",
+          "--badge-bg": "rgba(232, 121, 249, 0.22)",
+          "--badge-text": "#f5d0fe",
+          "--ring-1": "rgba(232, 121, 249, 0.3)",
+          "--ring-2": "rgba(126, 34, 206, 0.14)",
+          "--ring-3": "rgba(244, 114, 182, 0.25)",
+        },
+        {
+          "--bg": "#1c160c",
+          "--nav-bg": "rgba(28, 22, 12, 0.92)",
+          "--card-bg": "rgba(48, 38, 20, 0.85)",
+          "--text": "#fefce8",
+          "--muted": "#fde047",
+          "--accent": "#eab308",
+          "--btn-text": "#1c160c",
+          "--header-grad":
+            "linear-gradient(135deg, #ca8a04 0%, #92400e 60%, #451a03 100%)",
+          "--badge-bg": "rgba(234, 179, 8, 0.22)",
+          "--badge-text": "#fef08a",
+          "--ring-1": "rgba(234, 179, 8, 0.28)",
+          "--ring-2": "rgba(180, 83, 9, 0.15)",
+          "--ring-3": "rgba(250, 204, 21, 0.22)",
+        },
+        {
+          "--bg": "#111312",
+          "--nav-bg": "rgba(17, 19, 18, 0.92)",
+          "--card-bg": "rgba(31, 36, 33, 0.88)",
+          "--text": "#f7fee7",
+          "--muted": "#bef264",
+          "--accent": "#84cc16",
+          "--btn-text": "#1a2e05",
+          "--header-grad":
+            "linear-gradient(135deg, #65a30d 0%, #365314 60%, #1a2e05 100%)",
+          "--badge-bg": "rgba(132, 204, 22, 0.22)",
+          "--badge-text": "#d9f99d",
+          "--ring-1": "rgba(132, 204, 22, 0.3)",
+          "--ring-2": "rgba(77, 124, 15, 0.14)",
+          "--ring-3": "rgba(163, 230, 53, 0.24)",
+        },
+        {
+          "--bg": "#210b16",
+          "--nav-bg": "rgba(33, 11, 22, 0.9)",
+          "--card-bg": "rgba(61, 20, 41, 0.85)",
+          "--text": "#fff1f2",
+          "--muted": "#fda4af",
+          "--accent": "#fb7185",
+          "--btn-text": "#210b16",
+          "--header-grad":
+            "linear-gradient(135deg, #f43f5e 0%, #9d174d 55%, #500724 100%)",
+          "--badge-bg": "rgba(251, 113, 133, 0.22)",
+          "--badge-text": "#fecdd3",
+          "--ring-1": "rgba(251, 113, 133, 0.28)",
+          "--ring-2": "rgba(190, 24, 93, 0.14)",
+          "--ring-3": "rgba(253, 164, 175, 0.22)",
+        },
+        {
+          "--bg": "#071921",
+          "--nav-bg": "rgba(7, 25, 33, 0.9)",
+          "--card-bg": "rgba(13, 46, 61, 0.85)",
+          "--text": "#ecfeff",
+          "--muted": "#67e8f9",
+          "--accent": "#06b6d4",
+          "--btn-text": "#04232b",
+          "--header-grad":
+            "linear-gradient(135deg, #0891b2 0%, #1d4ed8 60%, #172554 100%)",
+          "--badge-bg": "rgba(6, 182, 212, 0.22)",
+          "--badge-text": "#a5f3fc",
+          "--ring-1": "rgba(6, 182, 212, 0.3)",
+          "--ring-2": "rgba(37, 99, 235, 0.14)",
+          "--ring-3": "rgba(34, 211, 238, 0.22)",
+        },
+        {
+          "--bg": "#141110",
+          "--nav-bg": "rgba(20, 17, 16, 0.92)",
+          "--card-bg": "rgba(38, 32, 30, 0.88)",
+          "--text": "#fafaf9",
+          "--muted": "#d6d3d1",
+          "--accent": "#d97706",
+          "--btn-text": "#141110",
+          "--header-grad":
+            "linear-gradient(135deg, #b45309 0%, #78350f 60%, #292524 100%)",
+          "--badge-bg": "rgba(217, 119, 6, 0.22)",
+          "--badge-text": "#fde68a",
+          "--ring-1": "rgba(217, 119, 6, 0.28)",
+          "--ring-2": "rgba(146, 64, 14, 0.15)",
+          "--ring-3": "rgba(245, 158, 11, 0.22)",
+        },
+        {
+          "--bg": "#131126",
+          "--nav-bg": "rgba(19, 17, 38, 0.9)",
+          "--card-bg": "rgba(35, 31, 69, 0.85)",
+          "--text": "#f5f3ff",
+          "--muted": "#c4b5fd",
+          "--accent": "#a78bfa",
+          "--btn-text": "#1e1b4b",
+          "--header-grad":
+            "linear-gradient(135deg, #8b5cf6 0%, #4338ca 60%, #1e1b4b 100%)",
+          "--badge-bg": "rgba(167, 139, 250, 0.22)",
+          "--badge-text": "#ddd6fe",
+          "--ring-1": "rgba(167, 139, 250, 0.3)",
+          "--ring-2": "rgba(67, 56, 202, 0.14)",
+          "--ring-3": "rgba(196, 181, 253, 0.22)",
+        },
+        {
+          "--bg": "#f1f5f9",
+          "--nav-bg": "rgba(255, 255, 255, 0.92)",
+          "--card-bg": "rgba(255, 255, 255, 0.95)",
+          "--text": "#0f172a",
+          "--muted": "#475569",
+          "--accent": "#2563eb",
+          "--btn-text": "#ffffff",
+          "--header-grad":
+            "linear-gradient(135deg, #2563eb 0%, #0284c7 55%, #0f172a 100%)",
+          "--badge-bg": "rgba(37, 99, 235, 0.14)",
+          "--badge-text": "#1d4ed8",
+          "--ring-1": "rgba(37, 99, 235, 0.18)",
+          "--ring-2": "rgba(2, 132, 199, 0.08)",
+          "--ring-3": "rgba(59, 130, 246, 0.2)",
+        },
+      ];
+
+      const switcher = document.getElementById("themeSwitcher");
+
+      function applyTheme(index) {
+        const selected = themes[index] || themes[0];
+        for (const [key, value] of Object.entries(selected)) {
+          document.documentElement.style.setProperty(key, value);
+        }
+        localStorage.setItem("techBlogTheme", index);
+        switcher.value = index;
+      }
+
+      const savedTheme = localStorage.getItem("techBlogTheme");
+      if (savedTheme !== null) {
+        applyTheme(savedTheme);
+      }
+
+      switcher.addEventListener("change", (e) => {
+        applyTheme(e.target.value);
+      });
+
+      // Sync Login State from login.html
+      const currentUser = localStorage.getItem("techBlogUser");
+      const authBtn = document.getElementById("authBtn");
+      if (currentUser) {
+        authBtn.textContent = "Log Out (" + currentUser.split("@")[0] + ")";
+        authBtn.href = "#";
+        authBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          localStorage.removeItem("techBlogUser");
+          window.location.reload();
+        });
+      }
+
+      // Render Newly Uploaded Posts from create-post.html
+      const savedPosts = JSON.parse(
+        localStorage.getItem("techBlogPosts") || "[]",
+      );
+      const blogGrid = document.getElementById("blogGrid");
+      savedPosts.forEach((post) => {
+        const card = document.createElement("article");
+        card.className = "post-card";
+        card.innerHTML = `
+          <div>
+            <span class="badge">${post.category}</span>
+            <h2>${post.title}</h2>
+            <p>Uploaded file: <strong>${post.fileName}</strong> (${post.fileType || "Media/Article"})</p>
+          </div>
+          <a href="create-post.html">Upload Another &rarr;</a>
+        `;
+        blogGrid.prepend(card);
+      });
+      async function loadPosts() {
+        const blogGrid = document.getElementById("blogGrid");
+        try {
+          const res = await fetch("/api/posts");
+          if (!res.ok) return;
+          const posts = await res.json();
+
+          posts.forEach((post) => {
+            let mediaPreview = `<a href="${post.filePath}" target="_blank">Open / Download File (${post.fileName}) &rarr;</a>`;
+
+            if (post.fileType.startsWith("audio/")) {
+              mediaPreview = `<audio controls style="width:100%; margin-top:0.5rem;" src="${post.filePath}"></audio>`;
+            } else if (post.fileType.startsWith("video/")) {
+              mediaPreview = `<video controls style="width:100%; border-radius:8px; margin-top:0.5rem;" src="${post.filePath}"></video>`;
+            }
+
+            const card = document.createElement("article");
+            card.className = "post-card";
+            card.innerHTML = `
+        <div>
+          <span class="badge">${post.category}</span>
+          <h2>${post.title}</h2>
+          <p>File: <strong>${post.fileName}</strong></p>
+        </div>
+        ${mediaPreview}
+      `;
+            blogGrid.prepend(card);
+          });
+        } catch (err) {
+          console.log("Running in offline/local mode");
+        }
+      }
+      loadPosts();
+    </script>
+  </body>
+</html>
