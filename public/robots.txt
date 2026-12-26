@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://GEN-Z-tech-blog.com
+Sitemap: https://tech-blog-p01.onrender.com
