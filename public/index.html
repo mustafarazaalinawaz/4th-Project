@@ -1,16 +1,34 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Blog posting platform -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tech Blog</title>
+    <title>GenZ Tech Blog | AI, Code, Gaming & Future Tech</title>
+    <meta
+      name="description"
+      content="GenZ Tech Blog — Practical tutorials, research papers, podcasts, and videos on Artificial Intelligence, Full-Stack Web, Gaming, Hardware, and Science."
+    />
+    <meta
+      name="keywords"
+      content="GenZ Tech Blog, AI tutorials, MERN stack, web development, gaming tech, computer science, software engineering"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta
+      property="og:title"
+      content="GenZ Tech Blog | AI, Code & Future Tech"
+    />
+    <meta
+      property="og:description"
+      content="Explore articles, audio podcasts, and video tutorials built for the next generation of developers."
+    />
+    <meta property="og:type" content="website" />
+
     <style>
       /* Default Theme (1. Crimson & Violet) */
       :root {
         --bg: #0f172a;
-        --nav-bg: rgba(15, 23, 42, 0.85);
-        --card-bg: rgba(30, 41, 59, 0.82);
+        --nav-bg: rgba(15, 23, 42, 0.9);
+        --card-bg: rgba(30, 41, 59, 0.85);
         --text: #f8fafc;
         --muted: #94a3b8;
         --accent: #38bdf8;
@@ -84,8 +102,11 @@
         border: 2px dashed var(--ring-3);
       }
 
-      /* Navigation Bar */
+      /* Sticky Navigation Bar */
       nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -93,15 +114,16 @@
         gap: 1rem;
         padding: 1rem 2.5rem;
         background-color: var(--nav-bg);
-        backdrop-filter: blur(8px);
+        backdrop-filter: blur(10px);
         border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       }
 
       .logo {
-        font-size: 1.4rem;
-        font-weight: 800;
+        font-size: 1.45rem;
+        font-weight: 900;
         color: var(--accent);
         text-decoration: none;
+        letter-spacing: -0.5px;
       }
 
       .nav-links {
@@ -115,7 +137,8 @@
         color: var(--text);
         text-decoration: none;
         font-size: 0.95rem;
-        opacity: 0.85;
+        font-weight: 500;
+        opacity: 0.88;
       }
 
       .nav-links a:hover {
@@ -167,39 +190,143 @@
         filter: brightness(1.15);
       }
 
-      /* Header */
+      /* Hero Header */
       header {
         background: var(--header-grad);
         text-align: center;
-        padding: 4.5rem 1.5rem;
+        padding: 4rem 1.5rem;
         border-bottom: 1px solid rgba(255, 255, 255, 0.15);
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         transition: background 0.35s ease;
       }
 
       header h1 {
-        font-size: 2.75rem;
-        font-weight: 800;
-        letter-spacing: -0.5px;
+        font-size: 2.85rem;
+        font-weight: 900;
+        letter-spacing: -0.75px;
         margin-bottom: 0.75rem;
         color: #ffffff;
         text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
       }
 
       header p {
-        color: rgba(255, 255, 255, 0.9);
+        color: rgba(255, 255, 255, 0.92);
         font-size: 1.1rem;
-        max-width: 600px;
+        max-width: 620px;
         margin: 0 auto;
+      }
+
+      /* Daily Quote Banner */
+      .quote-wrapper {
+        max-width: 1050px;
+        width: 100%;
+        margin: 1.75rem auto 0;
+        padding: 0 1.5rem;
+      }
+
+      .quote-card {
+        background-color: var(--card-bg);
+        border: 1px solid var(--accent);
+        border-radius: 12px;
+        padding: 1.25rem 1.75rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .quote-label {
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .quote-text {
+        font-size: 1.05rem;
+        font-style: italic;
+        margin: 0.35rem 0 0.25rem;
+        color: var(--text);
+      }
+
+      .quote-author {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .btn-quote {
+        background-color: var(--accent);
+        color: var(--btn-text);
+        border: none;
+        padding: 0.55rem 1.1rem;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: filter 0.2s;
+      }
+
+      .btn-quote:hover {
+        filter: brightness(1.15);
       }
 
       /* Main Blog Content */
       main {
         max-width: 1050px;
         width: 100%;
-        margin: 3rem auto;
+        margin: 2.25rem auto 3rem;
         padding: 0 1.5rem;
         flex: 1;
+      }
+
+      /* Search & Category Navigation Controls */
+      .controls-bar {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .search-box {
+        width: 100%;
+        padding: 0.85rem 1.2rem;
+        border-radius: 10px;
+        border: 1.5px solid rgba(255, 255, 255, 0.15);
+        background-color: var(--card-bg);
+        color: var(--text);
+        font-size: 1rem;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      .search-box:focus {
+        border-color: var(--accent);
+      }
+
+      .filter-pills {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+
+      .pill-btn {
+        background-color: var(--card-bg);
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 0.45rem 0.95rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .pill-btn:hover,
+      .pill-btn.active {
+        background-color: var(--accent);
+        color: var(--btn-text);
+        border-color: var(--accent);
       }
 
       .blog-grid {
@@ -263,6 +390,13 @@
         text-decoration: underline;
       }
 
+      .empty-state {
+        text-align: center;
+        padding: 2.5rem;
+        color: var(--muted);
+        display: none;
+      }
+
       /* Footer */
       footer {
         background-color: var(--nav-bg);
@@ -292,12 +426,12 @@
     <div class="bg-ring ring-2"></div>
     <div class="bg-ring ring-3"></div>
 
-    <!-- Navigation Bar -->
+    <!-- Sticky Navigation Bar -->
     <nav>
-      <a href="index.html" class="logo">Tech Blogs</a>
+      <a href="index.html" class="logo">⚡ GenZ Tech Blog</a>
       <div class="nav-links">
         <a href="index.html">Home</a>
-        <a href="#articles">Articles</a>
+        <a href="#articles">Explore</a>
 
         <!-- 12 Unique Themes Switcher -->
         <select
@@ -326,81 +460,61 @@
       </div>
     </nav>
 
-    <!-- Header Section -->
+    <!-- Hero Header Section -->
     <header>
-      <h1>Welcome to Tech Blogs</h1>
+      <h1>GenZ Tech Blog</h1>
       <p>
-        Practical guides on Artificial Intelligence, Full-Stack Development, and
-        modern software engineering.
+        Next-gen tutorials, research papers, podcasts, and videos on AI,
+        Full-Stack Development, Gaming, and Future Tech.
       </p>
-      <!-- Daily Quote Banner -->
-      <section
-        style="max-width: 1050px; margin: 1.75rem auto 0; padding: 0 1.5rem"
-      >
-        <div
-          style="
-            background-color: var(--card-bg);
-            border: 1px solid var(--accent);
-            border-radius: 12px;
-            padding: 1.25rem 1.75rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-          "
-        >
-          <div>
-            <span
-              style="
-                font-size: 0.75rem;
-                font-weight: 700;
-                color: var(--accent);
-                text-transform: uppercase;
-                letter-spacing: 0.05em;
-              "
-            >
-              ✨ Quote of the Day
-            </span>
-            <p
-              id="dailyQuoteText"
-              style="
-                font-size: 1.05rem;
-                font-style: italic;
-                margin: 0.35rem 0 0.25rem;
-                color: var(--text);
-              "
-            ></p>
-            <span
-              id="dailyQuoteAuthor"
-              style="font-size: 0.85rem; color: var(--muted)"
-            ></span>
-          </div>
-          <button
-            id="nextQuoteBtn"
-            style="
-              background-color: var(--accent);
-              color: var(--btn-text);
-              border: none;
-              padding: 0.5rem 1rem;
-              border-radius: 8px;
-              font-weight: 700;
-              cursor: pointer;
-            "
-          >
-            New Quote
-          </button>
-        </div>
-      </section>
     </header>
 
-    <!-- Main Blog Grid -->
+    <!-- Quote of the Day Banner -->
+    <section class="quote-wrapper">
+      <div class="quote-card">
+        <div>
+          <span class="quote-label">✨ Daily Tech & Builder Quote</span>
+          <p id="dailyQuoteText" class="quote-text"></p>
+          <span id="dailyQuoteAuthor" class="quote-author"></span>
+        </div>
+        <button id="nextQuoteBtn" class="btn-quote">New Quote</button>
+      </div>
+    </section>
+
+    <!-- Main Blog Grid & Navigation Filters -->
     <main id="articles">
+      <div class="controls-bar">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-box"
+          placeholder="🔍 Search articles, AI tutorials, audio, videos, or topics..."
+        />
+
+        <div class="filter-pills" id="filterPills">
+          <button class="pill-btn active" data-category="all">All Posts</button>
+          <button class="pill-btn" data-category="Artificial Intelligence">
+            AI & Automation
+          </button>
+          <button class="pill-btn" data-category="Full-Stack Web">
+            Full-Stack Web
+          </button>
+          <button class="pill-btn" data-category="Software Development">
+            Software & Hardware
+          </button>
+          <button class="pill-btn" data-category="Science">
+            Science & Research
+          </button>
+          <button class="pill-btn" data-category="Gaming">Gaming</button>
+          <button class="pill-btn" data-category="Media">Audio & Video</button>
+        </div>
+      </div>
+
       <div class="blog-grid" id="blogGrid">
-        <article class="post-card">
+        <article class="post-card" data-category="Artificial Intelligence">
           <div>
-            <span class="badge">AI & Automation</span>
-            <h2>Implementing Articles with AI</h2>
+            <span class="badge">Artificial Intelligence</span>
+            <h2>Implementing Articles with Local AI</h2>
             <p>
               Discover how to turn technical tutorials into working code using
               local AI models and smart prompts.
@@ -409,39 +523,44 @@
           <a href="create-post.html">Publish Similar &rarr;</a>
         </article>
 
-        <article class="post-card">
+        <article class="post-card" data-category="Software Development">
           <div>
-            <span class="badge">CSS & Design</span>
-            <h2>Modern Dark UI & Background Shapes</h2>
+            <span class="badge">Software Development</span>
+            <h2>Modern Dark UI & Multi-Theme Systems</h2>
             <p>
-              Learn how to combine linear gradients, backdrop blur, and
+              Learn how to combine CSS custom properties, backdrop blur, and
               geometric rings without slowing down your site.
             </p>
           </div>
           <a href="create-post.html">Publish Similar &rarr;</a>
         </article>
 
-        <article class="post-card">
+        <article class="post-card" data-category="Full-Stack Web">
           <div>
             <span class="badge">Full-Stack Web</span>
-            <h2>Building Secure HTML Forms</h2>
+            <h2>Building Secure MERN File Upload Apps</h2>
             <p>
-              A step-by-step walkthrough of securing login pages and handling
-              user authentication cleanly.
+              A step-by-step walkthrough of securing login pages, verifying
+              email domains, and storing media cleanly.
             </p>
           </div>
           <a href="create-post.html">Publish Similar &rarr;</a>
         </article>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        No posts matched your search or category filter. Try clearing your
+        search or click <strong>+ Add Post</strong> to publish the first one!
       </div>
     </main>
 
     <!-- Footer Section -->
     <footer>
       <label class="helpline-note">
-        If you want to implement the article using AI, please contact the
-        helpline.
+        GenZ Tech Blog — Built for creators, coders, and researchers. Need AI
+        implementation support? Contact the helpline.
       </label>
-      <h6>&copy; Helpline phone number: 123456789</h6>
+      <h6>&copy; 2026 GenZ Tech Blog | Helpline: 123456789</h6>
     </footer>
 
     <script>
@@ -449,8 +568,8 @@
       const themes = [
         {
           "--bg": "#0f172a",
-          "--nav-bg": "rgba(15, 23, 42, 0.88)",
-          "--card-bg": "rgba(30, 41, 59, 0.82)",
+          "--nav-bg": "rgba(15, 23, 42, 0.9)",
+          "--card-bg": "rgba(30, 41, 59, 0.85)",
           "--text": "#f8fafc",
           "--muted": "#94a3b8",
           "--accent": "#38bdf8",
@@ -465,7 +584,7 @@
         },
         {
           "--bg": "#031610",
-          "--nav-bg": "rgba(3, 22, 16, 0.9)",
+          "--nav-bg": "rgba(3, 22, 16, 0.92)",
           "--card-bg": "rgba(6, 44, 32, 0.85)",
           "--text": "#ecfdf5",
           "--muted": "#6ee7b7",
@@ -481,7 +600,7 @@
         },
         {
           "--bg": "#1a0d06",
-          "--nav-bg": "rgba(26, 13, 6, 0.9)",
+          "--nav-bg": "rgba(26, 13, 6, 0.92)",
           "--card-bg": "rgba(45, 22, 11, 0.85)",
           "--text": "#fff7ed",
           "--muted": "#fdba74",
@@ -497,7 +616,7 @@
         },
         {
           "--bg": "#041824",
-          "--nav-bg": "rgba(4, 24, 36, 0.9)",
+          "--nav-bg": "rgba(4, 24, 36, 0.92)",
           "--card-bg": "rgba(8, 47, 73, 0.85)",
           "--text": "#f0f9ff",
           "--muted": "#7dd3fc",
@@ -513,7 +632,7 @@
         },
         {
           "--bg": "#190726",
-          "--nav-bg": "rgba(25, 7, 38, 0.9)",
+          "--nav-bg": "rgba(25, 7, 38, 0.92)",
           "--card-bg": "rgba(46, 16, 69, 0.85)",
           "--text": "#fdf4ff",
           "--muted": "#f0abfc",
@@ -561,7 +680,7 @@
         },
         {
           "--bg": "#210b16",
-          "--nav-bg": "rgba(33, 11, 22, 0.9)",
+          "--nav-bg": "rgba(33, 11, 22, 0.92)",
           "--card-bg": "rgba(61, 20, 41, 0.85)",
           "--text": "#fff1f2",
           "--muted": "#fda4af",
@@ -577,7 +696,7 @@
         },
         {
           "--bg": "#071921",
-          "--nav-bg": "rgba(7, 25, 33, 0.9)",
+          "--nav-bg": "rgba(7, 25, 33, 0.92)",
           "--card-bg": "rgba(13, 46, 61, 0.85)",
           "--text": "#ecfeff",
           "--muted": "#67e8f9",
@@ -609,7 +728,7 @@
         },
         {
           "--bg": "#131126",
-          "--nav-bg": "rgba(19, 17, 38, 0.9)",
+          "--nav-bg": "rgba(19, 17, 38, 0.92)",
           "--card-bg": "rgba(35, 31, 69, 0.85)",
           "--text": "#f5f3ff",
           "--muted": "#c4b5fd",
@@ -625,8 +744,8 @@
         },
         {
           "--bg": "#f1f5f9",
-          "--nav-bg": "rgba(255, 255, 255, 0.92)",
-          "--card-bg": "rgba(255, 255, 255, 0.95)",
+          "--nav-bg": "rgba(255, 255, 255, 0.95)",
+          "--card-bg": "rgba(255, 255, 255, 0.96)",
           "--text": "#0f172a",
           "--muted": "#475569",
           "--accent": "#2563eb",
@@ -648,20 +767,15 @@
         for (const [key, value] of Object.entries(selected)) {
           document.documentElement.style.setProperty(key, value);
         }
-        localStorage.setItem("techBlogTheme", index);
+        localStorage.setItem("genzTechTheme", index);
         switcher.value = index;
       }
 
-      const savedTheme = localStorage.getItem("techBlogTheme");
-      if (savedTheme !== null) {
-        applyTheme(savedTheme);
-      }
+      const savedTheme = localStorage.getItem("genzTechTheme");
+      if (savedTheme !== null) applyTheme(savedTheme);
+      switcher.addEventListener("change", (e) => applyTheme(e.target.value));
 
-      switcher.addEventListener("change", (e) => {
-        applyTheme(e.target.value);
-      });
-
-      // Sync Login State from login.html
+      // Sync Login State
       const currentUser = localStorage.getItem("techBlogUser");
       const authBtn = document.getElementById("authBtn");
       if (currentUser) {
@@ -674,24 +788,66 @@
         });
       }
 
-      // Render Newly Uploaded Posts from create-post.html
-      const savedPosts = JSON.parse(
-        localStorage.getItem("techBlogPosts") || "[]",
-      );
-      const blogGrid = document.getElementById("blogGrid");
-      savedPosts.forEach((post) => {
-        const card = document.createElement("article");
-        card.className = "post-card";
-        card.innerHTML = `
-          <div>
-            <span class="badge">${post.category}</span>
-            <h2>${post.title}</h2>
-            <p>Uploaded file: <strong>${post.fileName}</strong> (${post.fileType || "Media/Article"})</p>
-          </div>
-          <a href="create-post.html">Upload Another &rarr;</a>
-        `;
-        blogGrid.prepend(card);
+      // Live Search & Category Filtering
+      let activeCategory = "all";
+      const searchInput = document.getElementById("searchInput");
+      const filterPills = document.getElementById("filterPills");
+      const emptyState = document.getElementById("emptyState");
+
+      function filterPosts() {
+        const query = searchInput.value.toLowerCase().trim();
+        const cards = document.querySelectorAll(".post-card");
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cardCat = (card.dataset.category || "").toLowerCase();
+          const cardText = card.textContent.toLowerCase();
+
+          const matchesCategory =
+            activeCategory === "all" ||
+            cardCat.includes(activeCategory.toLowerCase()) ||
+            (activeCategory === "Media" &&
+              (cardCat.includes("audio") ||
+                cardCat.includes("video") ||
+                cardCat.includes("podcast"))) ||
+            (activeCategory === "Science" &&
+              (cardCat.includes("science") ||
+                cardCat.includes("space") ||
+                cardCat.includes("health") ||
+                cardCat.includes("research"))) ||
+            (activeCategory === "Software Development" &&
+              (cardCat.includes("software") ||
+                cardCat.includes("hardware") ||
+                cardCat.includes("cyber") ||
+                cardCat.includes("data") ||
+                cardCat.includes("it")));
+
+          const matchesSearch = !query || cardText.includes(query);
+
+          if (matchesCategory && matchesSearch) {
+            card.style.display = "flex";
+            visibleCount++;
+          } else {
+            card.style.display = "none";
+          }
+        });
+
+        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+      }
+
+      searchInput.addEventListener("input", filterPosts);
+
+      filterPills.addEventListener("click", (e) => {
+        if (!e.target.classList.contains("pill-btn")) return;
+        document
+          .querySelectorAll(".pill-btn")
+          .forEach((b) => b.classList.remove("active"));
+        e.target.classList.add("active");
+        activeCategory = e.target.dataset.category;
+        filterPosts();
       });
+
+      // Load Posts from MongoDB API
       async function loadPosts() {
         const blogGrid = document.getElementById("blogGrid");
         try {
@@ -702,29 +858,35 @@
           posts.forEach((post) => {
             let mediaPreview = `<a href="${post.filePath}" target="_blank">Open / Download File (${post.fileName}) &rarr;</a>`;
 
-            if (post.fileType.startsWith("audio/")) {
+            if (post.fileType && post.fileType.startsWith("audio/")) {
               mediaPreview = `<audio controls style="width:100%; margin-top:0.5rem;" src="${post.filePath}"></audio>`;
-            } else if (post.fileType.startsWith("video/")) {
+            } else if (post.fileType && post.fileType.startsWith("video/")) {
               mediaPreview = `<video controls style="width:100%; border-radius:8px; margin-top:0.5rem;" src="${post.filePath}"></video>`;
             }
 
             const card = document.createElement("article");
             card.className = "post-card";
+            card.dataset.category = post.category;
             card.innerHTML = `
-        <div>
-          <span class="badge">${post.category}</span>
-          <h2>${post.title}</h2>
-          <p>File: <strong>${post.fileName}</strong></p>
-        </div>
-        ${mediaPreview}
-      `;
+              <div>
+                <span class="badge">${post.category}</span>
+                <h2>${post.title}</h2>
+                <p>File: <strong>${post.fileName}</strong></p>
+              </div>
+              ${mediaPreview}
+            `;
             blogGrid.prepend(card);
           });
+
+          filterPosts();
         } catch (err) {
-          console.log("Running in offline/local mode");
+          console.log("Running in local mode");
         }
       }
+
       loadPosts();
+
+      // Daily Quote Banner
       const quotes = [
         {
           text: "First, solve the problem. Then, write the code.",
@@ -754,18 +916,13 @@
           text: "Small daily improvements over time lead to stunning results.",
           author: "Robin Sharma",
         },
-        {
-          text: "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.",
-          author: "Martin Fowler",
-        },
         { text: "Talk is cheap. Show me the code.", author: "Linus Torvalds" },
         {
           text: "Consistency beats intensity when building 100 projects.",
-          author: "Tech Blogs Daily",
+          author: "GenZ Tech Blog",
         },
       ];
 
-      // Picks a deterministic quote index based on the current calendar day
       const dayNumber = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
       let currentQuoteIndex = dayNumber % quotes.length;
 

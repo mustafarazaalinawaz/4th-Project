@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://GEN-Z-tech-blog.com
