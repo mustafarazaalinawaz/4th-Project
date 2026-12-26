@@ -7,7 +7,7 @@ const jwt = require("jsonwebtoken");
 const cors = require("cors");
 const path = require("path");
 const fs = require("fs");
-
+const dns = require("dns").promises;
 const User = require("./User");
 const Post = require("./Post");
 
@@ -69,8 +69,16 @@ app.post("/api/auth/login", async (req, res) => {
       return res
         .status(400)
         .json({ message: "Email and password are required" });
+    }  // <-- INSERT HERE (Line 73) -->
+    const domain = email.split("@")[1];
+    try {
+      const mxRecords = await dns.resolveMx(domain);
+      if (!mxRecords || mxRecords.length === 0) {
+        return res.status(400).json({ message: "Invalid email domain" });
+      }
+    } catch {
+      return res.status(400).json({ message: "Email domain does not exist. Check for typos." });
     }
-
     let user = await User.findOne({ email });
     if (!user) {
       const hashedPassword = await bcrypt.hash(password, 10);

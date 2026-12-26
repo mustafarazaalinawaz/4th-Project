@@ -333,6 +333,65 @@
         Practical guides on Artificial Intelligence, Full-Stack Development, and
         modern software engineering.
       </p>
+      <!-- Daily Quote Banner -->
+      <section
+        style="max-width: 1050px; margin: 1.75rem auto 0; padding: 0 1.5rem"
+      >
+        <div
+          style="
+            background-color: var(--card-bg);
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            padding: 1.25rem 1.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+          "
+        >
+          <div>
+            <span
+              style="
+                font-size: 0.75rem;
+                font-weight: 700;
+                color: var(--accent);
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+              "
+            >
+              ✨ Quote of the Day
+            </span>
+            <p
+              id="dailyQuoteText"
+              style="
+                font-size: 1.05rem;
+                font-style: italic;
+                margin: 0.35rem 0 0.25rem;
+                color: var(--text);
+              "
+            ></p>
+            <span
+              id="dailyQuoteAuthor"
+              style="font-size: 0.85rem; color: var(--muted)"
+            ></span>
+          </div>
+          <button
+            id="nextQuoteBtn"
+            style="
+              background-color: var(--accent);
+              color: var(--btn-text);
+              border: none;
+              padding: 0.5rem 1rem;
+              border-radius: 8px;
+              font-weight: 700;
+              cursor: pointer;
+            "
+          >
+            New Quote
+          </button>
+        </div>
+      </section>
     </header>
 
     <!-- Main Blog Grid -->
@@ -666,6 +725,63 @@
         }
       }
       loadPosts();
+      const quotes = [
+        {
+          text: "First, solve the problem. Then, write the code.",
+          author: "John Johnson",
+        },
+        {
+          text: "Simplicity is the soul of efficiency.",
+          author: "Austin Freeman",
+        },
+        {
+          text: "The best way to predict the future is to invent it.",
+          author: "Alan Kay",
+        },
+        {
+          text: "Code is like humor. When you have to explain it, it’s bad.",
+          author: "Cory House",
+        },
+        {
+          text: "Make it work, make it right, make it fast.",
+          author: "Kent Beck",
+        },
+        {
+          text: "Artificial intelligence is the new electricity.",
+          author: "Andrew Ng",
+        },
+        {
+          text: "Small daily improvements over time lead to stunning results.",
+          author: "Robin Sharma",
+        },
+        {
+          text: "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.",
+          author: "Martin Fowler",
+        },
+        { text: "Talk is cheap. Show me the code.", author: "Linus Torvalds" },
+        {
+          text: "Consistency beats intensity when building 100 projects.",
+          author: "Tech Blogs Daily",
+        },
+      ];
+
+      // Picks a deterministic quote index based on the current calendar day
+      const dayNumber = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+      let currentQuoteIndex = dayNumber % quotes.length;
+
+      function renderQuote(index) {
+        document.getElementById("dailyQuoteText").textContent =
+          `"${quotes[index].text}"`;
+        document.getElementById("dailyQuoteAuthor").textContent =
+          `— ${quotes[index].author}`;
+      }
+
+      renderQuote(currentQuoteIndex);
+
+      document.getElementById("nextQuoteBtn").addEventListener("click", () => {
+        currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+        renderQuote(currentQuoteIndex);
+      });
     </script>
   </body>
 </html>
